@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <title>Vitora - Premium Grass-Fed Protein</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        line-height: 1.5;
+        color: #111;
+        background: #fff;
+        overflow-x: hidden;
+      }
+
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(6px);
+        z-index: 1000;
+        padding: 1rem 5%;
+        border-bottom: 1px solid #e5e7eb;
+        transition: background 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #011f62;
+        letter-spacing: 1px;
+      }
+
+      .logo-left {
+        width: 15%;
+        margin: -15px;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #111;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover {
+        color: #1e3a8a;
+      }
+
+      /* Protein Badge Styles */
+      .protein-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #001f61;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        transition: transform 0.2s ease;
+        transform: skewX(-20deg);
+        position: relative;
+        cursor: pointer;
+      }
+
+      .protein-badge span {
+        display: inline-block;
+        transform: skewX(20deg);
+      }
+
+      .protein-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .protein-badge:hover::before {
+        left: 100%;
+      }
+
+      .protein-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -15px;
+        width: 10px;
+        height: 100%;
+        background: #001f61;
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      }
+
+      .protein-badge:hover {
+        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+      }
+
+      .buy-btn {
+        color: white;
+      }
+
+      /* --- Rest of your existing styles remain unchanged --- */
+      /* Hero */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 120px 5% 60px;
+        background: linear-gradient(135deg, #f9fafb 0%, #e0ecff 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(1, 31, 98, 0.1),
+          transparent 70%
+        );
+        border-radius: 50%;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .hero-product {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .product-image {
+        width: 60%;
+        max-width: 100%;
+        transition: transform 0.6s ease;
+        cursor: pointer;
+      }
+
+      .product-image:hover {
+        transform: rotate(-3deg) scale(1.08);
+      }
+
+      .hero-content {
+        flex: 1;
+        max-width: 540px;
+        padding-left: 40px;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: #111827;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+        color: #6b7280;
+        margin-bottom: 2rem;
+      }
+
+      .hero-stats {
+        display: flex;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .stat {
+        text-align: center;
+        padding: 1rem;
+        border: 1px solid #e5e7eb;
+        min-width: 90px;
+        background: #fff;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #011f62;
+      }
+
+      .stat-label {
+        color: #6b7280;
+        font-size: 0.85rem;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .explore-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #001f61;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        font-style: normal;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        transition: transform 0.2s ease;
+        transform: skewX(-20deg);
+        position: relative;
+        margin-right: 60px;
+        margin-left: 80px;
+        cursor: pointer;
+      }
+
+      .explore-badge span {
+        display: inline-block;
+        transform: skewX(20deg);
+      }
+
+      .explore-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+        z-index: 5;
+      }
+
+      .explore-badge:hover::before {
+        left: 100%;
+      }
+
+      .explore-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -15px;
+        width: 10px;
+        height: 100%;
+        background: #001f61;
+        transform: skewX(0deg);
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      }
+
+      .explore-badge:hover {
+        /*  transform: translateY(-2px) skewX(-20deg); */
+        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+      }
+
+      .explore-btn {
+        text-decoration: none;
+        color: white;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      /* Scroll indicator */
+      .scroll-down {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.9rem;
+        color: #011f62;
+        cursor: pointer;
+        animation: bounce 1.5s infinite;
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translate(-50%, 0);
+        }
+        50% {
+          transform: translate(-50%, -8px);
+        }
+      }
+
+      /* Features */
+      .features {
+        padding: 80px 5%;
+        background: #fff;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        color: #111827;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2rem;
+      }
+
+      .feature-card {
+        border: 1px solid #e5e7eb;
+        padding: 2rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+        background: #fff;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(1, 31, 98, 0.15);
+        border-color: #011f62;
+      }
+
+      .feature-card h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+        color: #011f62;
+      }
+
+      .feature-card p {
+        color: #6b7280;
+        font-size: 0.95rem;
+      }
+
+      .flex-feature {
+        display: flex;
+        align-items: baseline;
+      }
+
+      .feature-icon {
+        margin-right: 1rem;
+      }
+
+      /* Product Range */
+      .product-range {
+        padding: 80px 5%;
+        background: #f1f5f9;
+      }
+
+      .range-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .range-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .range-grid-img {
+        width: 350px;
+        max-width: 100%;
+      }
+
+      .range-card .review {
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        font-style: italic;
+        color: #444;
+        line-height: 1.4;
+        text-align: center;
+      }
+      /* Flavour Buttons */
+      .flavour-button {
+        display: inline-block;
+        margin-top: 1rem;
+        padding: 0.75rem 1.5rem;
+        border: 2px solid #011f62;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      /* Reviews inside flavour cards */
+      .range-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .range-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+        align-items: stretch;
+      }
+
+      .range-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        padding: 1rem;
+      }
+
+      .range-card .review {
+        flex: 1;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        font-style: italic;
+        color: #444;
+        line-height: 1.4;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .range-card .chocolate-badge,
+      .range-card .strawberry-badge,
+      .range-card .vanilla-badge {
+        margin-top: auto;
+        width: 100%;
+      }
+      .chocolate-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #8f5223;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        transition: transform 0.2s ease;
+        transform: skewX(-20deg);
+        position: relative;
+        margin-right: 50px;
+        margin-left: 50px;
+        cursor: pointer;
+        width: 30rem;
+        z-index: 997;
+      }
+
+      .chocolate-badge span {
+        display: inline-block;
+        transform: skewX(20deg);
+      }
+
+      .chocolate-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 20%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .chocolate-badge:hover::before {
+        left: 100%;
+      }
+
+      .chocolate-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -15px;
+        width: 10px;
+        height: 100%;
+        background: #8f5223;
+        transform: skewX(0deg);
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      }
+
+      .chocolate-badge:hover {
+        /*  transform: translateY(-2px) skewX(-20deg); */
+        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .strawberry-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ec6767;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        transition: transform 0.2s ease;
+        transform: skewX(-20deg);
+        position: relative;
+        margin-right: 50px;
+        margin-left: 50px;
+        cursor: pointer;
+        z-index: 995;
+        width: 30rem;
+      }
+
+      .strawberry-badge span {
+        display: inline-block;
+        transform: skewX(20deg);
+      }
+
+      .strawberry-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 20%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .strawberry-badge:hover::before {
+        left: 100%;
+      }
+
+      .strawberry-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -15px;
+        width: 10px;
+        height: 100%;
+        background: #ec6767;
+        transform: skewX(0deg);
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      }
+
+      .strawberry-badge:hover {
+        /*  transform: translateY(-2px) skewX(-20deg); */
+        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .vanilla-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ebd270;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+        transition: transform 0.2s ease;
+        transform: skewX(-20deg);
+        position: relative;
+        margin-right: 50px;
+        margin-left: 50px;
+        cursor: pointer;
+        z-index: 993;
+        width: 30rem;
+      }
+
+      .vanilla-badge span {
+        display: inline-block;
+        transform: skewX(20deg);
+      }
+
+      /* shimmer sweep across button */
+      .vanilla-badge::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 20%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .vanilla-badge:hover::before {
+        left: 100%;
+      }
+
+      /* right-side shimmer stripe */
+      .vanilla-badge::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: -15px;
+        width: 10px;
+        height: 100%;
+        background: linear-gradient(#ebd270);
+        background-size: 200% 200%;
+        transform: skewX(0deg);
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      }
+
+      .vanilla-badge:hover::after {
+        animation: shimmerStripe 1.2s linear infinite;
+      }
+
+      @keyframes shimmerStripe {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 100% 50%;
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(5deg);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 1rem;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+      }
+
+      .range-card:nth-child(2) .flavour-button {
+        border-color: #e91e63;
+        color: #e91e63;
+      }
+      .range-card:nth-child(2) .flavour-button:hover {
+        background: #e91e63;
+        color: #fff;
+      }
+
+      .range-card:nth-child(3) .flavour-button {
+        border-color: #fbbf24;
+        color: #fbbf24;
+      }
+      .range-card:nth-child(3) .flavour-button:hover {
+        background: #fbbf24;
+        color: #111;
+      }
+
+      /* Footer */
+      /* Footer */
+      .ribbon {
+        --blue: #011f62;
+        position: relative;
+        width: 100%;
+        height: 165px;
+        background-color: #011f62;
+        clip-path: polygon(0% 1%, 100% 1%, 94% 100%, 0% 100%);
+        overflow: hidden;
+      }
+
+      .ribbon::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 5%;
+        width: 12px;
+        height: 100%;
+        background: white;
+        transform: skewX(-30deg);
+      }
+
+      .contact {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .footer-image-div {
+        display: flex;
+        justify-content: center;
+      }
+
+      .footer-image {
+        margin-bottom: 1%;
+        margin-top: 1%;
+        width: 5rem;
+      }
+
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      .TT-logo {
+        width: 2em;
+        margin-right: 0.5rem;
+      }
+
+      .IG-logo {
+        width: 2em;
+        margin-left: 0.5rem;
+        cursor: pointer;
+      }
+
+      .footer-mail {
+        font-size: 2.5rem;
+        color: white;
+        margin-left: 1rem;
+      }
+
+      .vitora-legal {
+        display: flex;
+        justify-content: center;
+        color: white;
+        margin-top: 0px;
+      }
+
+      /* Small screens: degrade footer to simple blue block */
+      @media (max-width: 1200px) {
+        .ribbon {
+          clip-path: none;
+          background: #011f62;
+          padding: 0.35rem 0;
+        }
+
+        .ribbon::after {
+          display: none;
+        }
+
+        .footer-image {
+          width: 5rem;
+        }
+        .TT-logo,
+        .IG-logo,
+        .footer-mail {
+          width: 2rem; /* keep elements visible but simple */
+          max-width: 2rem;
+          font-size: 4rem;
+          margin-bottom: -20%;
+        }
+
+        .footer-logo {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+      }
+      /* Fade-in Animation */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.8s ease;
+      }
+
+      .fade-in.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero {
+          flex-direction: column;
+          text-align: center;
+          padding-top: 100px;
+        }
+
+        .hero-content {
+          padding-left: 0;
+          margin-top: 2rem;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .product-image {
+          width: 280px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <div class="logo">
+          <img class="logo-left" src="vito-5-ig.png" alt="" />
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li>
+            <a href="#contact" class="protein-badge"
+              ><span class="buy-btn">Buy</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero fade-in" id="home">
+      <div class="hero-product">
+        <img
+          class="product-image"
+          src="shaded-packaging.png"
+          alt="Protein Packaging"
+        />
+      </div>
+      <div class="hero-content">
+        <h1>PREMIUM PROTEIN</h1>
+        <p class="subtitle">
+          Grass-Fed Excellence. <br />Pure Performance. <br />
+          British Quality.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div
+              class="stat-number"
+              data-type="up"
+              data-target="23"
+              data-unit="g"
+            >
+              0
+            </div>
+            <div class="stat-label">Protein</div>
+          </div>
+          <div class="stat">
+            <div
+              class="stat-number"
+              data-type="down"
+              data-start="10"
+              data-target="0"
+              data-unit="g"
+            >
+              10
+            </div>
+            <div class="stat-label">Sugar</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" data-type="up" data-target="120">0</div>
+            <div class="stat-label">Kcal</div>
+          </div>
+        </div>
+
+        <div class="explore-badge">
+          <a href="#" class="explore-btn"><span>Explore Range</span></a>
+        </div>
+      </div>
+      <div class="scroll-down" onclick="scrollToFeatures()">▼ Scroll</div>
+    </section>
+
+    <!-- Features -->
+    <section class="features fade-in" id="about">
+      <h2 class="section-title">Why Choose Vitora?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="flex-feature">
+            <ion-icon name="leaf-outline" class="feature-icon"></ion-icon>
+            <h3>No Additives</h3>
+          </div>
+          <p>
+            Pure protein, free from artificial colors, flavors, or
+            preservatives.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="flex-feature">
+            <ion-icon name="ribbon-outline" class="feature-icon"></ion-icon>
+            <h3>British Quality</h3>
+          </div>
+          <p>Manufactured in the UK to the highest industry standards.</p>
+        </div>
+        <div class="feature-card">
+          <div class="flex-feature">
+            <ion-icon name="barbell-outline" class="feature-icon"></ion-icon>
+            <h3>High Protein</h3>
+          </div>
+          <p>
+            23g of quality whey protein per serving to fuel your fitness goals.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="flex-feature">
+            <ion-icon name="flame-outline" class="feature-icon"></ion-icon>
+            <h3>Low Calorie</h3>
+          </div>
+          <p>Only 120 calories per serving with zero sugar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Range -->
+    <!-- Product Range -->
+    <section class="product-range fade-in" id="products">
+      <div class="range-container">
+        <h2 class="section-title">Flavours & Reviews</h2>
+        <div class="range-grid">
+          <!-- Chocolate -->
+          <div class="range-card">
+            <p class="review">
+              ⭐⭐⭐⭐⭐ "Rich, smooth, and tastes just like a chocolate
+              milkshake. Perfect post-workout fuel without the guilt!"
+            </p>
+            <div class="chocolate-badge">
+              <span>Buy Chocolate</span>
+            </div>
+          </div>
+
+          <!-- Strawberry -->
+          <div class="range-card">
+            <p class="review">
+              ⭐⭐⭐⭐⭐ "Refreshing and light — reminds me of fresh
+              strawberries and cream. Blends perfectly every time!"
+            </p>
+            <div class="strawberry-badge">
+              <span>Buy Strawberry</span>
+            </div>
+          </div>
+
+          <!-- Vanilla -->
+          <div class="range-card">
+            <p class="review">
+              ⭐⭐⭐⭐⭐ "Smooth, versatile, and not overly sweet. Works amazing
+              on its own or in smoothies!"
+            </p>
+            <div class="vanilla-badge">
+              <span>Buy Vanilla</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <div class="ribbon" id="contact">
+      <div class="contact">
+        <div class="footer-image-div">
+          <img
+            class="footer-image"
+            src="vito-5-White-footerresize.png"
+            alt="Vitora Footer Logo"
+          />
+        </div>
+
+        <div class="footer-logo">
+          <a target="_blank" href="https://www.tiktok.com/@vitorafit">
+            <img class="TT-logo" src="Logo.png" alt="TikTok" />
+          </a>
+          <a href="https://www.instagram.com/vitorafit/" target="_blank">
+            <img class="IG-logo" src="Logo-IG.png" alt="Instagram" />
+          </a>
+          <a href="mailto:contact@vitora.fit">
+            <ion-icon class="footer-mail" name="mail-outline"></ion-icon>
+          </a>
+        </div>
+
+        <br />
+
+        <p class="vitora-legal">
+          &copy; 2025 Vitora. All rights reserved. Made in the UK.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function animateCounter(el) {
+        const type = el.dataset.type;
+        const target = parseInt(el.dataset.target, 10);
+        const start = type === "down" ? parseInt(el.dataset.start, 10) : 0;
+        const unit = el.dataset.unit || "";
+
+        let current = start;
+        const duration = 1500; // 1.5s
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = (target - start) / steps;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (
+            (type === "up" && current >= target) ||
+            (type === "down" && current <= target)
+          ) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current) + unit;
+        }, stepTime);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const hero = document.querySelector(".hero-stats");
+        const numbers = hero.querySelectorAll(".stat-number");
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                numbers.forEach((el) => animateCounter(el));
+                observer.unobserve(hero);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+
+        observer.observe(hero);
+      });
+
+      // Smooth scroll buttons
+      function scrollToProducts() {
+        document
+          .getElementById("products")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function scrollToFeatures() {
+        document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Intersection Observer for fade-ins
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+          }
+        });
+      });
+
+      document
+        .querySelectorAll(".fade-in")
+        .forEach((el) => observer.observe(el));
+
+      // Animated Stat Numbers
+      document.querySelectorAll(".stat-number").forEach((stat) => {
+        const target = +stat.textContent.replace(/\\D/g, "");
+        let count = 0;
+        const suffix = stat.textContent.replace(/[0-9]/g, "");
+        const update = () => {
+          count += Math.ceil(target / 40); // adjust speed
+          if (count >= target) {
+            stat.textContent = target + suffix;
+          } else {
+            stat.textContent = count + suffix;
+            requestAnimationFrame(update);
+          }
+        };
+        update();
+      });
+    </script>
+  </body>
+</html>
