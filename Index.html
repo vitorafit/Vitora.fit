@@ -24,7 +24,6 @@
         padding: 0;
         box-sizing: border-box;
       }
-
       body {
         font-family: "Montserrat", sans-serif;
         line-height: 1.5;
@@ -42,7 +41,6 @@
         z-index: 1000;
         padding: 1rem 5%;
         border-bottom: 1px solid #e5e7eb;
-        transition: background 0.3s ease;
       }
 
       nav {
@@ -51,13 +49,6 @@
         align-items: center;
         max-width: 1200px;
         margin: 0 auto;
-      }
-
-      .logo {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #011f62;
-        letter-spacing: 1px;
       }
 
       .logo-left {
@@ -78,9 +69,56 @@
         font-weight: 500;
         transition: color 0.2s ease;
       }
-
       .nav-links a:hover {
         color: #1e3a8a;
+      }
+
+      .hamburger {
+        display: none;
+        font-size: 2rem;
+        cursor: pointer;
+        color: #011f62;
+      }
+
+      /* --- Mobile nav (single source of truth) --- */
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 70px;
+          right: 5%;
+          background: #fff;
+          width: 220px;
+          list-style: none;
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+          border-radius: 8px;
+
+          /* start collapsed */
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          padding: 0;
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          pointer-events: none;
+
+          /* animation */
+          transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+
+          /* make sure it sits above page content */
+          z-index: 1001;
+        }
+
+        .nav-links.show {
+          max-height: 500px; /* big enough for all items */
+          padding: 1rem;
+          opacity: 1;
+          pointer-events: auto; /* clickable when open */
+        }
       }
 
       /* Protein Badge Styles */
@@ -380,6 +418,14 @@
         color: #111827;
       }
 
+      .flavour-title {
+        text-align: center;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin-bottom: -3rem;
+        color: #111827;
+      }
+
       .features-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -490,20 +536,19 @@
 
       .range-card .review {
         flex: 1;
-        margin-bottom: 1rem;
+        margin-bottom: 2rem;
         font-size: 0.95rem;
         font-style: italic;
         color: #444;
         line-height: 1.4;
         word-wrap: break-word;
         overflow-wrap: break-word;
+        width: 70%;
       }
 
-      .range-card .chocolate-badge,
-      .range-card .strawberry-badge,
-      .range-card .vanilla-badge {
+      .range-card .chocolate-badge {
         margin-top: auto;
-        width: 100%;
+        width: 50%;
       }
       .chocolate-badge {
         display: inline-flex;
@@ -566,191 +611,6 @@
       .chocolate-badge:hover {
         /*  transform: translateY(-2px) skewX(-20deg); */
         box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-20px) rotate(5deg);
-        }
-      }
-
-      @media (max-width: 768px) {
-        .container {
-          padding: 1rem;
-        }
-
-        h1 {
-          font-size: 2.5rem;
-        }
-
-        .subtitle {
-          font-size: 1rem;
-        }
-      }
-
-      .strawberry-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #ec6767;
-        color: white;
-        padding: 0.75rem 1.5rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
-        transition: transform 0.2s ease;
-        transform: skewX(-20deg);
-        position: relative;
-        margin-right: 50px;
-        margin-left: 50px;
-        cursor: pointer;
-        z-index: 995;
-        width: 30rem;
-      }
-
-      .strawberry-badge span {
-        display: inline-block;
-        transform: skewX(20deg);
-      }
-
-      .strawberry-badge::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 20%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.3),
-          transparent
-        );
-        transition: left 0.6s ease;
-      }
-
-      .strawberry-badge:hover::before {
-        left: 100%;
-      }
-
-      .strawberry-badge::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: -15px;
-        width: 10px;
-        height: 100%;
-        background: #ec6767;
-        transform: skewX(0deg);
-        border-radius: 2px;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
-      }
-
-      .strawberry-badge:hover {
-        /*  transform: translateY(-2px) skewX(-20deg); */
-        box-shadow: 0 6px 16px rgba(30, 58, 138, 0.3);
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0px) rotate(0deg);
-        }
-        50% {
-          transform: translateY(-20px) rotate(5deg);
-        }
-      }
-
-      @media (max-width: 768px) {
-        .container {
-          padding: 1rem;
-        }
-
-        h1 {
-          font-size: 2.5rem;
-        }
-
-        .subtitle {
-          font-size: 1rem;
-        }
-      }
-
-      .vanilla-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: #ebd270;
-        color: white;
-        padding: 0.75rem 1.5rem;
-        font-size: 0.95rem;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
-        transition: transform 0.2s ease;
-        transform: skewX(-20deg);
-        position: relative;
-        margin-right: 50px;
-        margin-left: 50px;
-        cursor: pointer;
-        z-index: 993;
-        width: 30rem;
-      }
-
-      .vanilla-badge span {
-        display: inline-block;
-        transform: skewX(20deg);
-      }
-
-      /* shimmer sweep across button */
-      .vanilla-badge::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 20%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.3),
-          transparent
-        );
-        transition: left 0.6s ease;
-      }
-
-      .vanilla-badge:hover::before {
-        left: 100%;
-      }
-
-      /* right-side shimmer stripe */
-      .vanilla-badge::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        right: -15px;
-        width: 10px;
-        height: 100%;
-        background: linear-gradient(#ebd270);
-        background-size: 200% 200%;
-        transform: skewX(0deg);
-        border-radius: 2px;
-        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
-      }
-
-      .vanilla-badge:hover::after {
-        animation: shimmerStripe 1.2s linear infinite;
-      }
-
-      @keyframes shimmerStripe {
-        0% {
-          background-position: 0% 50%;
-        }
-        100% {
-          background-position: 100% 50%;
-        }
       }
 
       @keyframes float {
@@ -928,10 +788,6 @@
         .product-image {
           width: 280px;
         }
-
-        .nav-links {
-          display: none;
-        }
       }
     </style>
   </head>
@@ -940,7 +796,7 @@
     <header>
       <nav>
         <div class="logo">
-          <img class="logo-left" src="/vito-5-ig.png" alt="" />
+          <img class="logo-left" src="vito-5-ig.png" alt="" />
         </div>
         <ul class="nav-links">
           <li><a href="#home">Home</a></li>
@@ -952,6 +808,9 @@
             >
           </li>
         </ul>
+        <div class="hamburger" id="hamburger">
+          <ion-icon name="menu-outline"></ion-icon>
+        </div>
       </nav>
     </header>
 
@@ -960,7 +819,7 @@
       <div class="hero-product">
         <img
           class="product-image"
-          src="/shaded-packaging.png"
+          src="shaded-packaging.png"
           alt="Protein Packaging"
         />
       </div>
@@ -1051,38 +910,20 @@
     <!-- Product Range -->
     <section class="product-range fade-in" id="products">
       <div class="range-container">
-        <h2 class="section-title">Flavours & Reviews</h2>
+        <h2 class="flavour-title">Flavours & Reviews</h2>
         <div class="range-grid">
           <!-- Chocolate -->
           <div class="range-card">
             <p class="review">
               ⭐⭐⭐⭐⭐ "Rich, smooth, and tastes just like a chocolate
-              milkshake. Perfect post-workout fuel without the guilt!"
+              milkshake! It’s indulgent without being heavy, and the flavor is
+              spot-on—sweet enough to satisfy a craving but not overpowering. I
+              love that it feels like a treat while still being packed with the
+              nutrients I need. Perfect post-workout fuel without the guilt, and
+              honestly something I look forward to every time."
             </p>
             <div class="chocolate-badge">
               <span>Buy Chocolate</span>
-            </div>
-          </div>
-
-          <!-- Strawberry -->
-          <div class="range-card">
-            <p class="review">
-              ⭐⭐⭐⭐⭐ "Refreshing and light — reminds me of fresh
-              strawberries and cream. Blends perfectly every time!"
-            </p>
-            <div class="strawberry-badge">
-              <span>Buy Strawberry</span>
-            </div>
-          </div>
-
-          <!-- Vanilla -->
-          <div class="range-card">
-            <p class="review">
-              ⭐⭐⭐⭐⭐ "Smooth, versatile, and not overly sweet. Works amazing
-              on its own or in smoothies!"
-            </p>
-            <div class="vanilla-badge">
-              <span>Buy Vanilla</span>
             </div>
           </div>
         </div>
@@ -1091,20 +932,20 @@
     <!-- Footer -->
     <div class="ribbon" id="contact">
       <div class="contact">
-        <div class="/footer-image-div">
+        <div class="footer-image-div">
           <img
             class="footer-image"
-            src="/vito-5-White-footerresize.png"
+            src="vito-5-White-footerresize.png"
             alt="Vitora Footer Logo"
           />
         </div>
 
         <div class="footer-logo">
           <a target="_blank" href="https://www.tiktok.com/@vitorafit">
-            <img class="TT-logo" src="/Logo.png" alt="TikTok" />
+            <img class="TT-logo" src="Logo.png" alt="TikTok" />
           </a>
           <a href="https://www.instagram.com/vitorafit/" target="_blank">
-            <img class="IG-logo" src="/Logo-IG.png" alt="Instagram" />
+            <img class="IG-logo" src="Logo-IG.png" alt="Instagram" />
           </a>
           <a href="mailto:contact@vitora.fit">
             <ion-icon class="footer-mail" name="mail-outline"></ion-icon>
@@ -1120,6 +961,17 @@
     </div>
 
     <script>
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.querySelector(".nav-links");
+      hamburger.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+        const icon = hamburger.querySelector("ion-icon");
+        icon.setAttribute(
+          "name",
+          navLinks.classList.contains("show") ? "close-outline" : "menu-outline"
+        );
+      });
+
       function animateCounter(el) {
         const type = el.dataset.type;
         const target = parseInt(el.dataset.target, 10);
@@ -1207,4 +1059,3 @@
     </script>
   </body>
 </html>
-
